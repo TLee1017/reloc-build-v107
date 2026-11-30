@@ -1,0 +1,13 @@
+name: MacProbe
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-13, macos-14, macos-15, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: hello
+        run: echo "RUNNER_OK ${{ matrix.os }} $(sw_vers 2>/dev/null || uname -a)"
